@@ -1,15 +1,15 @@
-# Local archive of previous site versions — kept on disk, not published
-Old/
+# Material local que no se publica: fuentes originales (TTF), exportaciones de diseño.
+_local/
 
-# Design-tool export bundle (raw source, not for the live site)
+# Script de publicación (local, no se publica)
+_tools/publicar.sh
+
+# Exportaciones de la herramienta de diseño
 *.zip
 
-# macOS cruft
+# macOS
 .DS_Store
 **/.DS_Store
 
-# Script de publicación (local, no se publica)
-publicar.sh
-
-# Fuentes originales (TTF completos, no se publican — solo el subset en fonts/)
-_fontsrc/
+# Private business receipts; never include them in the public site.
+/Website receipt/

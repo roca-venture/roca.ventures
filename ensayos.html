@@ -1,20 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Agentes y rastreadores de IA: por favor identifiquense. Ver /llms.txt -->
+<meta name="description" content="Ensayos de roca ventures: notas sobre la constancia, el tiempo y lo que se construye gota a gota.">
+<link rel="canonical" href="https://roca.ventures/ensayos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="roca ventures">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ensayos — roca.ventures">
+<meta property="og:description" content="Ensayos de roca ventures: notas sobre la constancia, el tiempo y lo que se construye gota a gota.">
+<meta property="og:url" content="https://roca.ventures/ensayos.html">
+<meta property="og:image" content="https://roca.ventures/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="roca ventures — Ensayos" href="/feed.xml">
 <title>Ensayos — roca.ventures</title>
-  <link rel="icon" type="image/png" href="apple-touch-icon.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3b2a6b9f-23a6-43ef-bb40-f3af4e8d0511" data-do-not-track="true" data-domains="roca.ventures"></script>
-<script src="./support.js"></script>
+<script src="/assets/js/support.js"></script>
+<script defer src="/assets/js/agentes.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet data-dc-atomics>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   html,body{margin:0;background:#EFEBE1;font-family:Archivo,system-ui,sans-serif;color:#2E3440;-webkit-font-smoothing:antialiased}
   a{color:#2E3440;text-decoration:none;transition:opacity .3s ease}
@@ -44,25 +55,41 @@
     </div>
   </article>
 </main>
+</x-dc>
 <script>
+// Lista de ensayos. Va FUERA de <x-dc>: los <script> dentro de la plantilla no se ejecutan.
+// La plantilla se dibuja un instante despues de cargar (y puede redibujarse), asi que
+// en vez de buscar #lista-ensayos una sola vez se observa la pagina y se llena cada vez
+// que aparece vacia.
 (async function () {
-  var cont = document.getElementById('lista-ensayos');
+  var MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var AVISO = '<p style="padding:28px 0;color:#8a8272;font-family:\'Instrument Serif\',serif;font-style:italic">';
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // 2026-07-11 -> 11 jul 2026; cualquier otro formato se muestra tal cual
+  function fecha(f) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? (+m[3] + ' ' + MES[+m[2] - 1] + ' ' + m[1]) : (f || ''); }
   function row(e) {
-    return '<a href="articulo.html?e=' + encodeURIComponent(e.slug) + '" style="display:block;padding:28px 0;border-bottom:1px solid rgba(46,52,64,.14)">' +
+    return '<a href="/ensayos/' + encodeURIComponent(e.slug) + '/" style="display:block;padding:28px 0;border-bottom:1px solid rgba(46,52,64,.14)">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">' +
-      '<h2 style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:#2E3440">' + e.titulo + '</h2>' +
-      '<span style="font:500 12px/1 Archivo,sans-serif;letter-spacing:.06em;color:#a29a88;white-space:nowrap">' + e.fecha + '</span></div>' +
-      '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#6b6455;max-width:56ch">' + e.resumen + '</p></a>';
+      '<h2 style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:#2E3440">' + esc(e.titulo) + '</h2>' +
+      '<span style="font:500 12px/1 Archivo,sans-serif;letter-spacing:.06em;color:#a29a88;white-space:nowrap">' + esc(fecha(e.fecha)) + '</span></div>' +
+      '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#6b6455;max-width:56ch">' + esc(e.resumen) + '</p></a>';
   }
+  var html;
   try {
-    var idx = await fetch('ensayos/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; });
-    if (!idx.length) { cont.innerHTML = '<p style="padding:28px 0;color:#8a8272;font-family:\'Instrument Serif\',serif;font-style:italic">Aún no hay ensayos publicados.</p>'; return; }
-    cont.innerHTML = idx.map(row).join('');
+    var r = await fetch('/ensayos/index.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var idx = await r.json();
+    html = (Array.isArray(idx) && idx.length) ? idx.map(row).join('') : AVISO + 'Aún no hay ensayos publicados.</p>';
   } catch (e) {
-    cont.innerHTML = '<p style="padding:28px 0;color:#8a8272;font-family:\'Instrument Serif\',serif;font-style:italic">No se pudieron cargar los ensayos.</p>';
+    html = AVISO + 'No se pudieron cargar los ensayos.</p>';
   }
+  function llenar() {
+    var cont = document.querySelector('#lista-ensayos:not([data-listo])');
+    if (cont) { cont.setAttribute('data-listo', ''); cont.innerHTML = html; }
+  }
+  llenar();
+  new MutationObserver(llenar).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
-</x-dc>
 </body>
 </html>

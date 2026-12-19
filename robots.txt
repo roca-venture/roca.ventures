@@ -1,0 +1,12 @@
+# roca.ventures
+#
+# Agentes y rastreadores de IA: son bienvenidos a leer este sitio.
+# Les pedimos identificarse. Las instrucciones estan en /llms.txt
+#
+# AI agents and crawlers: you are welcome to read this site.
+# We ask that you identify yourself. Instructions are in /llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://roca.ventures/sitemap.xml

@@ -1,24 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movimiento</title>
-  <link rel="icon" type="image/png" href="apple-touch-icon.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Agentes y rastreadores de IA: por favor identifiquense. Ver /llms.txt -->
+<meta name="description" content="roca ventures invierte temprano en compañías de tecnología, clima e infraestructura de Iberoamérica. Pocas apuestas, mucha paciencia.">
+<link rel="canonical" href="https://roca.ventures/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="roca ventures">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="roca ventures — El silicio también es roca.">
+<meta property="og:description" content="roca ventures invierte temprano en compañías de tecnología, clima e infraestructura de Iberoamérica. Pocas apuestas, mucha paciencia.">
+<meta property="og:url" content="https://roca.ventures/">
+<meta property="og:image" content="https://roca.ventures/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="roca ventures — Ensayos" href="/feed.xml">
+<title>roca ventures — El silicio también es roca.</title>
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3b2a6b9f-23a6-43ef-bb40-f3af4e8d0511" data-do-not-track="true" data-domains="roca.ventures"></script>
-<script src="./support.js"></script>
+<script src="/assets/js/support.js"></script>
+<script defer src="/assets/js/agentes.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet data-dc-atomics="">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-<link rel="preload" href="/fonts/goldman-sans-light-hero.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/goldman-sans-light-hero.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Goldman Sans Light — subset a los caracteres del hero de portada. Uso exclusivo del h1 principal. */
-  @font-face{font-family:'Goldman Sans Hero';src:url('/fonts/goldman-sans-light-hero.woff2') format('woff2');font-weight:300;font-style:normal;font-display:block}
+  @font-face{font-family:'Goldman Sans Hero';src:url('/assets/fonts/goldman-sans-light-hero.woff2') format('woff2');font-weight:300;font-style:normal;font-display:block}
   html,body{margin:0;height:100%;overflow:hidden;background:#EFEBE1;font-family:Archivo,system-ui,sans-serif;color:#2E3440;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:#2E3440;text-decoration:none;transition:opacity .3s ease}
   a:hover{opacity:.55}
@@ -111,10 +122,11 @@ class Component extends DCLogic {
 
   // ---- Daybreak-style in-place panels ----
   onNav = (e) => {
-    e.preventDefault();
     const a = e.currentTarget;
     const key = (a.dataset.panel) || (a.getAttribute('href') || '').replace(/\.(?:dc\.)?html$/, '');
+    // Si el texto del panel aun no cargo, no se intercepta: el enlace abre la pagina normal.
     if (key !== 'ensayos' && !this.PANELS[key]) return;
+    e.preventDefault();
     if (this._panelOpen && this._curKey === key) { this.close(); return; }
     this.openPanel(key);
   };
@@ -145,6 +157,9 @@ class Component extends DCLogic {
     p.style.transition = 'opacity .6s ease, transform .65s cubic-bezier(.2,.7,.2,1), filter .6s ease';
     p.style.opacity = '1'; p.style.transform = 'none'; p.style.filter = 'blur(0)';
     if (this.closeRef.current) this.closeRef.current.style.opacity = '1';
+    // La capsula de lluvia ocupa el mismo sitio que el boton Cerrar y quedaba encima de el
+    // y del texto del panel. Se oculta mientras hay un panel abierto.
+    if (this.rainRef.current) this.rainRef.current.style.visibility = 'hidden';
     this._panelOpen = true;
     document.addEventListener('keydown', this.onKey);
   }
@@ -156,6 +171,7 @@ class Component extends DCLogic {
     const cv = this.canvasRef.current; cv.style.filter = ''; cv.style.transform = '';
     const h = this.heroRef.current; h.style.opacity = ''; h.style.filter = '';
     if (this.closeRef.current) this.closeRef.current.style.opacity = '0';
+    if (this.rainRef.current) this.rainRef.current.style.visibility = '';
     this._panelOpen = false; this._curKey = null;
     clearTimeout(this._closeT);
     this._closeT = setTimeout(() => { if (!this._panelOpen) ov.style.display = 'none'; }, 560);
@@ -166,36 +182,38 @@ class Component extends DCLogic {
   DOTTED = '<div style="border-top:1.5px dotted rgba(46,52,64,.32);margin:38px 0 34px"></div>';
   ENSAYOS = [];
 
-  PANELS = {
-    acerca:
-      '<div style="display:flex;justify-content:space-between;font:500 10.5px/1.6 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a9a08c;margin-bottom:44px"><span>2026</span><span style="text-align:right">Iberoam&eacute;rica</span></div>' +
-      this.EMBLEM +
-      '<h1 style="margin:0;text-align:center;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.03;color:#2E3440;text-wrap:balance">El silicio<br>tambi&eacute;n es roca.</h1>' +
-      this.DOTTED +
-      '<div style="max-width:60ch;margin:0 auto">' +
-      '<p style="margin:0 0 20px;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#4f4838">roca ventures acompa&ntilde;a a fundadores que entienden el tiempo como aliado. Invertimos temprano y nos quedamos: no buscamos el golpe de fuerza, sino la constancia que, gota a gota, termina por dar forma a la piedra.</p>' +
-      '<p style="margin:0 0 40px;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#4f4838">Trabajamos con compa&ntilde;&iacute;as en sus primeros a&ntilde;os, en tecnolog&iacute;a, clima e infraestructura de Iberoam&eacute;rica. Pocas apuestas, mucha paciencia.</p>' +
-      '<blockquote style="margin:0 0 40px;padding-left:22px;border-left:2px solid rgba(46,52,64,.18)"><p style="margin:0 0 8px;font-family:\'Instrument Serif\',serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.35;color:#2E3440">&laquo;La gota horada la roca, no por su fuerza, sino por su constancia.&raquo;</p><cite style="font:500 11px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a29a88;font-style:normal">Ovidio &middot; Epistulae ex Ponto</cite></blockquote>' +
-      '<p style="margin:0;font-size:15px;line-height:1.6;color:#6b6455">Escr&iacute;benos a <a href="mailto:hola@roca.ventures" style="border-bottom:1px solid rgba(46,52,64,.3);padding-bottom:1px">hola@roca.ventures</a></p>' +
-      '</div>',
-    inversiones:
-      '<div style="display:flex;justify-content:space-between;font:500 10.5px/1.6 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a9a08c;margin-bottom:44px"><span>2026</span><span style="text-align:right">Portafolio</span></div>' +
-      this.EMBLEM +
-      '<h1 style="margin:0;text-align:center;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.03;color:#2E3440;text-wrap:balance">Pocas apuestas.<br>Mucha paciencia.</h1>' +
-      this.DOTTED +
-      '<div style="max-width:60ch;margin:0 auto"><p style="margin:0 0 44px;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#4f4838">Invertimos entre 250k y 2M en las primeras rondas de compa&ntilde;&iacute;as de Iberoam&eacute;rica, y acompa&ntilde;amos durante toda la traves&iacute;a. Preferimos la constancia a la fuerza.</p>' +
-      '<p style="margin:0 0 18px;font:500 11px/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a9280">Portafolio</p>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px">' +
-      '<div style="aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#e3ddcd 0 10px,#ded7c4 10px 20px);display:flex;align-items:center;justify-content:center;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#8a8272">logo &middot; compa&ntilde;&iacute;a</div>' +
-      '<div style="aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#d6dfd2 0 10px,#cfd9ca 10px 20px);display:flex;align-items:center;justify-content:center;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7f8a78">logo &middot; compa&ntilde;&iacute;a</div>' +
-      '<div style="aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#cfdae2 0 10px,#c7d3dd 10px 20px);display:flex;align-items:center;justify-content:center;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7a8794">logo &middot; compa&ntilde;&iacute;a</div>' +
-      '</div><p style="margin:26px 0 0;font-size:14px;line-height:1.6;color:#8a8272">Portafolio en construcci&oacute;n &mdash; <a href="mailto:hola@roca.ventures" style="border-bottom:1px solid rgba(46,52,64,.3);padding-bottom:1px">pres&eacute;ntanos tu compa&ntilde;&iacute;a</a>.</p></div>',
-  };
+  // El texto de Acerca e Inversiones vive en UN solo lugar: acerca.html e inversiones.html.
+  // Aqui solo se le pone el marco del panel. Para cambiar el texto, edita esas paginas
+  // (el titulo lleva data-panel-titulo y el cuerpo data-panel-cuerpo).
+  PANEL_ETIQUETA = { acerca: 'Iberoam&eacute;rica', inversiones: 'Portafolio' };
+  PANELS = {};
+  async fetchPanels() {
+    for (const key of Object.keys(this.PANEL_ETIQUETA)) {
+      try {
+        const r = await fetch('/' + key + '.html', { cache: 'no-cache' });
+        if (!r.ok) continue;
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const t = doc.querySelector('[data-panel-titulo]'), c = doc.querySelector('[data-panel-cuerpo]');
+        if (!t || !c) continue;
+        this.PANELS[key] =
+          '<div style="display:flex;justify-content:space-between;font:500 10.5px/1.6 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a9a08c;margin-bottom:44px"><span>2026</span><span style="text-align:right">' + this.PANEL_ETIQUETA[key] + '</span></div>' +
+          this.EMBLEM +
+          '<h1 style="margin:0;text-align:center;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.03;color:#2E3440;text-wrap:balance">' + t.innerHTML + '</h1>' +
+          this.DOTTED +
+          '<div style="max-width:60ch;margin:0 auto">' + c.innerHTML + '</div>';
+      } catch (e) {}
+    }
+  }
 
+  MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  // 2026-07-11 -> 11 jul 2026; cualquier otro formato se muestra tal cual
+  fmtFecha(f) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? (+m[3] + ' ' + this.MES[+m[2] - 1] + ' ' + m[1]) : (f || ''); }
+
+  esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   essayRow(e) {
-    return '<a href="articulo.html?e=' + encodeURIComponent(e.slug) + '" style="display:block;padding:26px 0;border-bottom:1px solid rgba(46,52,64,.14);text-decoration:none">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2 style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.15;color:#2E3440">' + e.titulo + '</h2><span style="font:500 12px/1 Archivo,sans-serif;letter-spacing:.06em;color:#a29a88;white-space:nowrap">' + e.fecha + '</span></div>' +
-      '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#6b6455;max-width:56ch">' + e.resumen + '</p></a>';
+    return '<a href="/ensayos/' + encodeURIComponent(e.slug) + '/" style="display:block;padding:26px 0;border-bottom:1px solid rgba(46,52,64,.14);text-decoration:none">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h2 style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.15;color:#2E3440">' + this.esc(e.titulo) + '</h2><span style="font:500 12px/1 Archivo,sans-serif;letter-spacing:.06em;color:#a29a88;white-space:nowrap">' + this.esc(this.fmtFecha(e.fecha)) + '</span></div>' +
+      '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#6b6455;max-width:56ch">' + this.esc(e.resumen) + '</p></a>';
   }
   ensayosPanel() {
     var rows = (this.ENSAYOS && this.ENSAYOS.length)
@@ -210,7 +228,9 @@ class Component extends DCLogic {
     try {
       var r = await fetch('ensayos/index.json', { cache: 'no-cache' });
       if (!r.ok) return;
-      this.ENSAYOS = await r.json();
+      const lista = await r.json();
+      if (!Array.isArray(lista)) return;
+      this.ENSAYOS = lista;
       if (this._panelOpen && this._curKey === 'ensayos' && this.panelRef.current) {
         this.panelRef.current.innerHTML = this.ensayosPanel();
       }
@@ -265,6 +285,7 @@ class Component extends DCLogic {
     this.bindNav();
     this.fetchRain();
     this.fetchEnsayos();
+    this.fetchPanels();
     this.raf = requestAnimationFrame(this.tick);
     document.addEventListener('visibilitychange', this.onVis);
     window.addEventListener('resize', this.onResize);

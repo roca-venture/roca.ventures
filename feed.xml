@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>roca ventures — Ensayos</title>
+    <link>https://roca.ventures/ensayos.html</link>
+    <description>Notas sobre la constancia, el tiempo y lo que se construye gota a gota.</description>
+    <language>es</language>
+    <item>
+      <title>La paciencia como estrategia</title>
+      <link>https://roca.ventures/ensayos/la-paciencia-como-estrategia/</link>
+      <guid>https://roca.ventures/ensayos/la-paciencia-como-estrategia/</guid>
+      <pubDate>Sat, 11 Jul 2026 12:00:00 GMT</pubDate>
+      <description>Por qué las mejores compañías se parecen más a la erosión que a la explosión.</description>
+    </item>
+  </channel>
+</rss>
