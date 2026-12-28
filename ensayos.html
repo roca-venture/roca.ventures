@@ -19,76 +19,57 @@
   <link rel="icon" type="image/png" href="/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3b2a6b9f-23a6-43ef-bb40-f3af4e8d0511" data-do-not-track="true" data-domains="roca.ventures"></script>
-<script src="/assets/js/support.js"></script>
 <script defer src="/assets/js/agentes.js"></script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/sitio.css">
 </head>
 <body>
-<x-dc>
-<helmet data-dc-atomics>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-  html,body{margin:0;background:#EFEBE1;font-family:Archivo,system-ui,sans-serif;color:#2E3440;-webkit-font-smoothing:antialiased}
-  a{color:#2E3440;text-decoration:none;transition:opacity .3s ease}
-  a:hover{opacity:.55}
-</style>
-</helmet>
-<header style="position:fixed;top:clamp(16px,3vw,26px);left:0;right:0;display:flex;justify-content:center;padding:0 clamp(16px,3vw,32px);z-index:40">
-  <div style="display:flex;align-items:center;gap:clamp(14px,2vw,24px);padding:13px clamp(16px,2vw,24px);background:rgba(252,250,246,.86);border:1px solid rgba(46,52,64,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
-    <a href="/" style="font-family:'Instrument Serif',serif;font-size:19px;letter-spacing:.01em;color:#2E3440">roca&nbsp;<span style="font-style:italic;color:#8D9BB5">ventures</span></a>
-    <span aria-hidden="true" style="width:1px;height:20px;background:rgba(46,52,64,.15)"></span>
-    <nav aria-label="Principal" style="display:flex;gap:clamp(14px,1.8vw,24px);font:500 11px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5b6470">
-      <a href="ensayos.html" style="color:#2E3440">Ensayos</a>
-      <a href="acerca.html">Acerca</a>
-      <a href="inversiones.html">Inversiones</a>
+<header class="cabecera">
+  <div class="barra">
+    <a href="/" class="marca">roca <span>ventures</span></a>
+    <i aria-hidden="true"></i>
+    <nav aria-label="Principal" class="menu">
+      <a href="/ensayos.html" aria-current="page">Ensayos</a>
+      <a href="/acerca.html">Carta</a>
+      <a href="mailto:hola@roca.ventures">Escr&iacute;benos</a>
     </nav>
   </div>
 </header>
 
-<main style="min-height:100vh;box-sizing:border-box;padding:clamp(120px,16vh,180px) clamp(24px,7vw,80px) 100px;display:flex;justify-content:center">
-  <article style="width:100%;max-width:680px">
-    <p style="margin:0 0 22px;font:500 11px/1 Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9a9280">Ensayos</p>
-    <h1 style="margin:0 0 18px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;color:#2E3440;text-wrap:balance">Escrito lentamente,<br>como cae la lluvia.</h1>
-    <p style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.4;color:#6b6455;max-width:34ch">Notas sobre la constancia, el tiempo y lo que se construye gota a gota.</p>
-
-    <div id="lista-ensayos" style="margin-top:clamp(40px,6vh,72px);border-top:1px solid rgba(46,52,64,.14)">
-      <p style="padding:28px 0;color:#8a8272;font-family:'Instrument Serif',serif;font-style:italic">Cargando ensayos&hellip;</p>
-    </div>
+<main class="pagina">
+  <article>
+    <p class="etiqueta">Ensayos</p>
+    <h1 class="titulo" style="margin-bottom:18px">Escrito lentamente,<br>como cae la lluvia.</h1>
+    <p class="entrada">Notas sobre la constancia, el tiempo y lo que se construye gota a gota.</p>
+    <div id="lista-ensayos" class="lista"><p class="aviso">Cargando ensayos&hellip;</p></div>
   </article>
 </main>
-</x-dc>
+<footer class="pie">
+  <div>
+    <a href="/" class="marca">roca <span>ventures</span></a>
+    <nav aria-label="Pie"><a href="/ensayos.html">Ensayos</a><a href="/acerca.html">Carta</a></nav>
+    <a class="correo" href="mailto:hola@roca.ventures">hola@roca.ventures</a>
+  </div>
+</footer>
 <script>
-// Lista de ensayos. Va FUERA de <x-dc>: los <script> dentro de la plantilla no se ejecutan.
-// La plantilla se dibuja un instante despues de cargar (y puede redibujarse), asi que
-// en vez de buscar #lista-ensayos una sola vez se observa la pagina y se llena cada vez
-// que aparece vacia.
 (async function () {
   var MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  var AVISO = '<p style="padding:28px 0;color:#8a8272;font-family:\'Instrument Serif\',serif;font-style:italic">';
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   // 2026-07-11 -> 11 jul 2026; cualquier otro formato se muestra tal cual
   function fecha(f) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ''); return m ? (+m[3] + ' ' + MES[+m[2] - 1] + ' ' + m[1]) : (f || ''); }
   function row(e) {
-    return '<a href="/ensayos/' + encodeURIComponent(e.slug) + '/" style="display:block;padding:28px 0;border-bottom:1px solid rgba(46,52,64,.14)">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">' +
-      '<h2 style="margin:0;font-family:\'Instrument Serif\',serif;font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:#2E3440">' + esc(e.titulo) + '</h2>' +
-      '<span style="font:500 12px/1 Archivo,sans-serif;letter-spacing:.06em;color:#a29a88;white-space:nowrap">' + esc(fecha(e.fecha)) + '</span></div>' +
-      '<p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#6b6455;max-width:56ch">' + esc(e.resumen) + '</p></a>';
+    return '<a class="ensayo" href="/ensayos/' + encodeURIComponent(e.slug) + '/"><div><h2>' + esc(e.titulo) + '</h2><time>' + esc(fecha(e.fecha)) + '</time></div><p>' + esc(e.resumen) + '</p></a>';
   }
   var html;
   try {
     var r = await fetch('/ensayos/index.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     var idx = await r.json();
-    html = (Array.isArray(idx) && idx.length) ? idx.map(row).join('') : AVISO + 'Aún no hay ensayos publicados.</p>';
+    html = (Array.isArray(idx) && idx.length) ? idx.map(row).join('') : '<p class="aviso">Aún no hay ensayos publicados.</p>';
   } catch (e) {
-    html = AVISO + 'No se pudieron cargar los ensayos.</p>';
+    html = '<p class="aviso">No se pudieron cargar los ensayos.</p>';
   }
-  function llenar() {
-    var cont = document.querySelector('#lista-ensayos:not([data-listo])');
-    if (cont) { cont.setAttribute('data-listo', ''); cont.innerHTML = html; }
-  }
-  llenar();
-  new MutationObserver(llenar).observe(document.documentElement, { childList: true, subtree: true });
+  document.getElementById('lista-ensayos').innerHTML = html;
 })();
 </script>
 </body>

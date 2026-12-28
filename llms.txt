@@ -1,14 +1,12 @@
 # roca ventures
 
-> Firma de inversión en etapas tempranas. Compañías de tecnología, clima e
-> infraestructura de Iberoamérica. Pocas apuestas, mucha paciencia.
+> Notas sobre la constancia, el tiempo y lo que se construye gota a gota.
 
 ## Páginas
 
 - [Inicio](https://roca.ventures/)
 - [Ensayos](https://roca.ventures/ensayos.html): notas sobre la constancia y el tiempo
-- [Acerca](https://roca.ventures/acerca.html)
-- [Inversiones](https://roca.ventures/inversiones.html)
+- [Carta](https://roca.ventures/acerca.html)
 - [Feed RSS de ensayos](https://roca.ventures/feed.xml)
 - [Mapa del sitio](https://roca.ventures/sitemap.xml)
 

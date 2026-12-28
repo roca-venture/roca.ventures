@@ -78,7 +78,11 @@ python3 -m http.server 8080
 
 y abre `http://localhost:8080`. Abrir los archivos con doble clic no funciona.
 
-## Cambiar el texto de Acerca o Inversiones
+## Cambiar el texto de la carta
 
-Edita `acerca.html` o `inversiones.html`. Los paneles de la portada toman el texto de
-esas mismas páginas, así que solo hay que cambiarlo en un lugar.
+Edita `acerca.html`. El panel de la portada toma el texto de esa misma página, así que
+solo hay que cambiarlo en un lugar.
+
+## Cambiar tamaños de letra
+
+Están todos al principio de `assets/css/sitio.css`, en las variables `--t-…`.

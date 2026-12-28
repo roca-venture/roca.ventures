@@ -13,9 +13,9 @@ Eso es incómodo de aceptar en un mercado que premia la velocidad aparente. Pero
 
 Las compañías que confunden ambas se agotan intentando forzar en dieciocho meses algo que solo madura en diez años.
 
-## Qué buscamos en un fundador
+## Qué admiramos en un fundador
 
-No buscamos a quien promete el golpe definitivo. Buscamos a quien entiende el tiempo como aliado y no como enemigo: alguien capaz de sostener una dirección cuando nadie aplaude, y de corregirla sin abandonarla.
+No admiramos a quien promete el golpe definitivo. Admiramos a quien entiende el tiempo como aliado y no como enemigo: alguien capaz de sostener una dirección cuando nadie aplaude, y de corregirla sin abandonarla.
 
 > «La gota horada la roca, no por su fuerza, sino por su constancia.»
 >

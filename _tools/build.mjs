@@ -17,7 +17,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..');
 const SITIO = 'https://roca.ventures';
 const MARCA = 'GENERADO por _tools/build.mjs';
-const PAGINAS = ['/', '/ensayos.html', '/acerca.html', '/inversiones.html'];
+const PAGINAS = ['/', '/ensayos.html', '/acerca.html'];
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 const { marked } = createRequire(import.meta.url)('./marked.min.js');

@@ -1,0 +1,86 @@
+/* Estilo comun de roca.ventures: colores, tamanos de letra, menu, hoja y pie.
+   Para cambiar un tamano en todo el sitio, cambia aqui su variable. */
+:root{
+  --tinta:#2E3440; --texto:#4f4838; --suave:#6b6455; --niebla:#8D9BB5;
+  --papel:#EFEBE1; --hoja:#FCFBF7; --linea:rgba(46,52,64,.14);
+  --serif:'Instrument Serif',Georgia,serif; --sans:Archivo,system-ui,sans-serif;
+
+  --t-etiqueta:12px;                      /* menu, fechas, rotulos */
+  --t-nota:13px;                          /* lluvia, pie */
+  --t-menor:16px;                         /* resumenes */
+  --t-texto:clamp(17px,1.3vw,18px);       /* parrafos */
+  --t-entrada:clamp(1.25rem,2vw,1.45rem); /* cursivas y citas */
+  --t-sub:clamp(1.55rem,2.8vw,2rem);      /* subtitulos y titulos de la lista */
+  --t-titulo:clamp(2.35rem,5vw,3.5rem);   /* titulo de pagina */
+  --t-portada:clamp(2.1rem,4.4vw,3.5rem); /* frase de la portada */
+}
+html,body{margin:0;background:var(--papel);font-family:var(--sans);color:var(--tinta);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--tinta);text-decoration:none;transition:opacity .3s ease}
+a:hover{opacity:.55}
+a:focus-visible,button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* ---- menu ---- */
+.cabecera{position:fixed;top:clamp(12px,3vw,26px);left:0;right:0;display:flex;justify-content:center;align-items:flex-start;padding:0 12px;z-index:40;pointer-events:none}
+.barra{pointer-events:auto;display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding:4px clamp(14px,2vw,24px);background:rgba(252,250,246,.86);border:1px solid rgba(46,52,64,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.marca{font-family:var(--serif);font-size:22px;line-height:1;letter-spacing:0;white-space:nowrap}
+.marca span{font-style:italic;color:var(--niebla)}
+.barra i{width:1px;height:20px;background:rgba(46,52,64,.15)}
+.menu{display:flex;gap:clamp(12px,1.8vw,24px);font:500 var(--t-etiqueta)/16px var(--sans);letter-spacing:.09em;text-transform:uppercase}
+/* la linea crece bajo el enlace; el relleno da 44 px de alto para el dedo */
+.menu a{padding:14px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .35s ease}
+.menu a:hover,.menu a:focus-visible,.menu a[aria-current]{opacity:1;background-size:100% 1px}
+@media (max-width:480px){.marca{font-size:20px}.menu{font-size:11px;letter-spacing:.05em}}
+@media (max-width:365px){.barra{gap:12px;padding:4px 10px}.barra i{display:none}.menu{gap:10px;letter-spacing:.02em}.marca{font-size:18px}}
+
+/* ---- portada ---- */
+.portada{margin:0;font-family:'Goldman Sans Hero',var(--serif);font-weight:300;font-size:var(--t-portada);line-height:1.12;letter-spacing:-.015em;color:var(--tinta);text-align:center;text-wrap:balance}
+.lluvia{pointer-events:auto;position:fixed;bottom:clamp(16px,3vw,26px);left:0;right:0;margin:0 auto;width:max-content;max-width:min(90vw,340px);box-sizing:border-box;z-index:45;padding:13px 18px;background:rgba(252,250,246,.82);border:1px solid rgba(46,52,64,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:400 var(--t-nota)/1.3 var(--sans);color:var(--suave);text-align:center}
+
+/* ---- paginas y hoja ---- */
+.pagina{box-sizing:border-box;min-height:calc(100vh - 200px);padding:clamp(120px,16vh,180px) clamp(24px,7vw,80px) clamp(72px,10vh,110px);display:flex;justify-content:center}
+.pagina article{width:100%;max-width:660px}
+.etiqueta{margin:0 0 22px;font:500 var(--t-etiqueta)/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.fila{display:flex;justify-content:space-between;margin-bottom:44px}
+.titulo{margin:0 0 32px;font-family:var(--serif);font-weight:400;font-size:var(--t-titulo);line-height:1.04;letter-spacing:-.01em;color:var(--tinta);text-wrap:balance}
+.entrada{margin:0;font-family:var(--serif);font-style:italic;font-size:var(--t-entrada);line-height:1.4;color:var(--suave);max-width:36ch;text-wrap:balance}
+.hoja .titulo,.hoja .entrada{text-align:center}
+.hoja .titulo{margin-bottom:0}
+.hoja .entrada{margin:16px auto 0}
+.puntos{border:0;border-top:1.5px dotted rgba(46,52,64,.32);margin:38px 0 34px}
+
+.cuerpo{max-width:60ch;font-size:var(--t-texto);line-height:1.7;color:var(--texto)}
+.hoja .cuerpo{margin:0 auto}
+.cuerpo > *:first-child{margin-top:0}
+.cuerpo p{margin:0 0 22px;text-wrap:pretty}
+.cuerpo h2{margin:52px 0 18px;font-family:var(--serif);font-weight:400;font-size:var(--t-sub);line-height:1.15;color:var(--tinta)}
+.cuerpo h3{margin:40px 0 14px;font-family:var(--serif);font-weight:400;font-size:var(--t-entrada);color:var(--tinta)}
+.cuerpo a,.escribe a{border-bottom:1px solid rgba(46,52,64,.3);padding-bottom:1px}
+.cuerpo ul,.cuerpo ol{margin:0 0 22px;padding-left:1.3em}
+.cuerpo li{margin:0 0 8px}
+.cuerpo strong{font-weight:600;color:var(--tinta)}
+.cuerpo hr{border:0;border-top:1.5px dotted rgba(46,52,64,.32);margin:44px 0}
+.cuerpo blockquote{margin:38px 0;padding-left:22px;border-left:2px solid rgba(46,52,64,.18);font-family:var(--serif);font-style:italic;font-size:var(--t-entrada);line-height:1.4;color:var(--tinta)}
+.cuerpo blockquote p{margin:0 0 8px}
+.cuerpo blockquote cite,.cuerpo blockquote em{font:500 var(--t-etiqueta)/1.5 var(--sans);letter-spacing:.06em;color:var(--suave)}
+.cuerpo code{font:500 .9em/1 ui-monospace,Menlo,monospace;background:rgba(46,52,64,.06);padding:2px 6px}
+.cuerpo img{max-width:100%;height:auto;display:block;margin:32px auto}
+.cuerpo .firma{margin:34px 0 0;font-family:var(--serif);font-style:italic;font-size:var(--t-sub);line-height:1.1;color:var(--tinta)}
+
+.ensayo{display:block;padding:26px 0;border-bottom:1px solid var(--linea)}
+.ensayo div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.ensayo h2{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--t-sub);line-height:1.15;color:var(--tinta)}
+.ensayo time{font:500 var(--t-etiqueta)/1.5 var(--sans);letter-spacing:.04em;color:var(--suave);white-space:nowrap}
+.ensayo p{margin:10px 0 0;font-size:var(--t-menor);line-height:1.55;color:var(--suave);max-width:56ch}
+.lista{margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--linea)}
+.aviso{padding:28px 0;margin:0;font-family:var(--serif);font-style:italic;font-size:var(--t-entrada);color:var(--suave)}
+.escribe{margin:34px 0 0;font-size:var(--t-menor);line-height:1.6;color:var(--suave)}
+.volver{display:block;margin-top:56px;padding-top:26px;border-top:1px solid var(--linea);font:500 var(--t-nota)/1.5 var(--sans);color:var(--suave)}
+
+/* ---- pie: el papel se vuelve lluvia (llovizna y tormenta de la portada) ---- */
+.pie{box-sizing:border-box;min-height:200px;padding:40px clamp(24px,7vw,80px) 36px;display:flex;align-items:flex-end;background:linear-gradient(to bottom,var(--papel),#D3DDD0 55%,#B7CBD6)}
+.pie > div{width:100%;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 32px;font-size:var(--t-nota)}
+.pie nav{display:flex;gap:24px}
+.pie .marca span{color:inherit}
+.pie nav a,.pie .correo{padding:10px 0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
