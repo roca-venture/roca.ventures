@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://roca.ventures/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="roca ventures — Ensayos" href="/feed.xml">
-<title>roca ventures — El silicio también es roca.</title>
+<title>Movimiento</title>
   <link rel="icon" type="image/png" href="/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3b2a6b9f-23a6-43ef-bb40-f3af4e8d0511" data-do-not-track="true" data-domains="roca.ventures"></script>
@@ -139,10 +139,7 @@ class Component extends DCLogic {
     document.querySelectorAll('.menu a[data-panel]').forEach(a => {
       if (a.dataset.panel === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = key ? this.PANEL_TITULO[key] : this.TITULO;
   }
-  TITULO = document.title;
-  PANEL_TITULO = { ensayos: 'Ensayos — roca.ventures', acerca: 'Una carta — roca.ventures' };
   bindNav() {
     const nav = document.querySelector('nav[aria-label="Principal"]');
     if (!nav) return;
